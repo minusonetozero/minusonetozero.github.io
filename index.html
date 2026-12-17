@@ -4,10 +4,10 @@ layout: default
 <header class="band"><div class="wrap">
   {% include bar.html %}
   <div class="hero">
-    <div class="nl" role="img" aria-label="A number line from minus one to zero, with a marker just past minus one">
+    <div class="nl" role="img" aria-label="A number line from minus one to zero">
       <div class="row">
         <span class="n">−1</span>
-        <div class="axis"><div class="line"></div>{% for i in (0..10) %}<span{% if i == 5 %} class="mid"{% endif %} style="left:{{ i | times: 10 }}%"></span>{% endfor %}<div class="dot"></div><div class="here">I'm here</div></div>
+        <div class="axis"><div class="line"></div>{% for i in (0..10) %}<span{% if i == 5 %} class="mid"{% endif %} style="left:{{ i | times: 10 }}%"></span>{% endfor %}<div class="dot"></div></div>
         <span class="n zero">0</span>
       </div>
     </div>

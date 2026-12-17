@@ -49,10 +49,8 @@ a:hover{color:var(--field)}
 .axis span{position:absolute;top:50%;width:1px;height:12px;background:var(--on-field-muted);transform:translate(-50%,-50%)}
 .axis span.mid{height:22px;background:var(--on-field)}
 .axis .dot{position:absolute;top:50%;left:12%;width:16px;height:16px;border-radius:50%;background:var(--turmeric);transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(226,174,59,.22);animation:walk 1.6s cubic-bezier(.2,.7,.2,1) .2s both}
-.axis .here{position:absolute;top:calc(50% + 18px);left:12%;transform:translateX(-50%);font:500 13px/1 var(--sans);color:var(--turmeric);white-space:nowrap;animation:fadein .6s 1.6s both}
 @keyframes walk{from{left:0}to{left:12%}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.axis .dot,.axis .here{animation:none}}
 
 /* ---------- sections ---------- */
 main.wrap{padding-top:64px;padding-bottom:24px}
