@@ -2,9 +2,10 @@
 layout: default
 ---
 <article>
-<h1>{{ page.title }}</h1>
-<div class="meta">{{ page.date | date: "%-d %B %Y" }}{% if page.kind == "note" %} · note{% endif %}{% if page.updated %} · updated {{ page.updated | date: "%-d %B %Y" }}{% endif %}</div>
-{{ content }}
+  <header class="post-head">
+    <h1>{{ page.title }}</h1>
+    <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.kind == "note" %}, a note{% endif %}{% if page.updated %}. Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %}</div>
+  </header>
+  <div class="prose">{{ content }}</div>
 </article>
-<hr>
-<p><a href="/">← All writing</a></p>
+<div class="back"><a href="/">All writing</a></div>

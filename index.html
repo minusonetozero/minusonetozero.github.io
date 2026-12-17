@@ -1,17 +1,26 @@
 ---
 layout: default
 ---
-<p class="section">Essays</p>
-<ul class="list">
-{% for post in site.posts %}{% unless post.kind == "note" %}
-<li><span class="date">{{ post.date | date: "%b %Y" }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
-{% endunless %}{% endfor %}
-</ul>
-<div class="notes">
-<p class="section">Notes</p>
-<ul class="list">
-{% for post in site.posts %}{% if post.kind == "note" %}
-<li><span class="date">{{ post.date | date: "%-d %b %Y" }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
-{% endif %}{% endfor %}
-</ul>
+<div class="line" role="img" aria-label="Minus one to zero">
+  <span class="n">−1</span>
+  {% include axis.html %}
+  <span class="n zero">0</span>
 </div>
+<p class="lede">{{ site.description }}</p>
+
+{% assign essays = site.posts | where_exp: "p", "p.kind != 'note'" %}
+{% assign notes = site.posts | where: "kind", "note" %}
+
+<h2 class="group">Essays</h2>
+{% if essays.size > 0 %}
+<ul class="list">
+{% for post in essays %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
+{% endfor %}</ul>
+{% else %}<p class="empty">The first essay is on its way.</p>{% endif %}
+
+<h2 class="group">Notes</h2>
+{% if notes.size > 0 %}
+<ul class="list notes">
+{% for post in notes %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
+{% endfor %}</ul>
+{% else %}<p class="empty">No notes yet.</p>{% endif %}
