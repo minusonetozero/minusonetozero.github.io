@@ -55,7 +55,7 @@ a:hover{color:var(--field)}
 @media (prefers-reduced-motion:reduce){.axis .dot,.axis .here{animation:none}}
 
 /* ---------- sections ---------- */
-main{padding:64px 0 24px}
+main.wrap{padding-top:64px;padding-bottom:24px}
 .sec{margin:0 0 72px}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
 .sec-head h2{font:700 20px/1 var(--sans);margin:0;letter-spacing:-.01em}
@@ -133,7 +133,7 @@ footer a{color:var(--on-field)}
   .hero p{font-size:18px}
   .nl{margin-bottom:36px}
   .nl .row{gap:10px}
-  main{padding:44px 0 8px}
+  main.wrap{padding-top:44px;padding-bottom:8px}
   .feature{padding:22px 20px 20px}
   .entries a{grid-template-columns:1fr;padding:18px 0}
   .entries .meta{order:-1}
