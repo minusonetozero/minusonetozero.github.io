@@ -1,11 +1,18 @@
 ---
 layout: default
 ---
-<article>
-  <header class="post-head">
+<header class="band"><div class="wrap">
+  {% include bar.html %}
+  <div class="post-hero">
+    <div class="meta">{% if page.kind == "note" %}Note{% else %}Essay{% endif %}, <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {% include readtime.html content=content %}</div>
     <h1>{{ page.title }}</h1>
-    <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.kind == "note" %}, a note{% endif %}{% if page.updated %}. Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %}</div>
-  </header>
-  <div class="prose">{{ content }}</div>
-</article>
-<div class="back"><a href="/">All writing</a></div>
+  </div>
+</div></header>
+<main class="wrap" style="padding-top:0">
+  <article class="prose">{{ content }}{% if page.updated %}<p class="meta">Updated {{ page.updated | date: "%-d %B %Y" }}</p>{% endif %}</article>
+  {% if page.previous or page.next %}<nav class="pager" aria-label="More writing">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url }}"><small>Older</small><span>{{ page.previous.title }}</span></a>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url }}"><small>Newer</small><span>{{ page.next.title }}</span></a>{% endif %}
+  </nav>{% else %}<div style="height:56px"></div>{% endif %}
+  {% include about.html %}
+</main>

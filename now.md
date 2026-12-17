@@ -3,8 +3,6 @@ layout: page
 title: Now
 permalink: /now/
 ---
-# Now
-
 *Last updated: 17 December 2026*
 
 What I'm focused on this month:

@@ -1,26 +1,51 @@
 ---
 layout: default
 ---
-<div class="line" role="img" aria-label="Minus one to zero">
-  <span class="n">−1</span>
-  {% include axis.html %}
-  <span class="n zero">0</span>
-</div>
-<p class="lede">{{ site.description }}</p>
+<header class="band"><div class="wrap">
+  {% include bar.html %}
+  <div class="hero">
+    <div class="nl" role="img" aria-label="A number line from minus one to zero, with a marker just past minus one">
+      <div class="row">
+        <span class="n">−1</span>
+        <div class="axis"><div class="line"></div>{% for i in (0..10) %}<span{% if i == 5 %} class="mid"{% endif %} style="left:{{ i | times: 10 }}%"></span>{% endfor %}<div class="dot"></div><div class="here">I'm here</div></div>
+        <span class="n zero">0</span>
+      </div>
+    </div>
+    <h1>Notes from before anything works.</h1>
+    <p>{{ site.description }}</p>
+    <a class="cta" href="/start-here/">Start reading</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+{% assign latest = site.posts.first %}
+{% if latest %}
+<a class="feature" href="{{ latest.url }}">
+  <p class="kicker">Latest {% if latest.kind == "note" %}note{% else %}essay{% endif %}</p>
+  <h3>{{ latest.title }}</h3>
+  <p>{{ latest.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p>
+  <div class="meta">{{ latest.date | date: "%-d %B %Y" }}, {% include readtime.html content=latest.content %}</div>
+</a>
+{% endif %}
 
 {% assign essays = site.posts | where_exp: "p", "p.kind != 'note'" %}
 {% assign notes = site.posts | where: "kind", "note" %}
 
-<h2 class="group">Essays</h2>
-{% if essays.size > 0 %}
-<ul class="list">
-{% for post in essays %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
-{% endfor %}</ul>
-{% else %}<p class="empty">The first essay is on its way.</p>{% endif %}
+<section class="sec">
+  <div class="sec-head"><h2>Essays</h2><span>{{ essays.size }} published</span></div>
+  {% if essays.size > 0 %}<ul class="entries">
+  {% for post in essays %}<li><a href="{{ post.url }}"><h3>{{ post.title }}</h3><span class="meta">{{ post.date | date: "%b %Y" }}</span><p>{{ post.excerpt | strip_html | strip_newlines | truncatewords: 26 }}</p></a></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty">The first essay is on its way.</p>{% endif %}
+</section>
 
-<h2 class="group">Notes</h2>
-{% if notes.size > 0 %}
-<ul class="list notes">
-{% for post in notes %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
-{% endfor %}</ul>
-{% else %}<p class="empty">No notes yet.</p>{% endif %}
+<section class="sec">
+  <div class="sec-head"><h2>Notes</h2><span>Short and unfinished</span></div>
+  {% if notes.size > 0 %}<ul class="entries compact">
+  {% for post in notes %}<li><a href="{{ post.url }}"><h3>{{ post.title }}</h3><span class="meta">{{ post.date | date: "%-d %b %Y" }}</span></a></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty">No notes yet.</p>{% endif %}
+</section>
+
+{% include about.html %}
+</main>

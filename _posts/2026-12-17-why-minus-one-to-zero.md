@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Why -1 to 0"
+title: "Why −1 to 0"
 kind: note
 ---
 

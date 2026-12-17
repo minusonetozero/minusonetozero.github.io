@@ -1,6 +1,7 @@
-title: "-1 to 0"
-description: "What I've learnt in the stretch before anything works."
+title: "−1 to 0"
+description: "Essays and notes by Gourav on building something from nothing, written while it's still happening."
 author: Gourav
+author_bio: "A founder writing down what he learns while building from scratch. Essays when an idea is finished, notes when it isn't."
 url: "https://minusonetozero.com"
 permalink: /:title/
 markdown: kramdown
