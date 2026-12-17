@@ -1,0 +1,9 @@
+title: "-1 to 0"
+description: "Essays and notes on what I've learnt building."
+author: Gourav
+url: "https://minusonetozero.com"
+permalink: /:title/
+markdown: kramdown
+timezone: Asia/Kolkata
+exclude:
+  - README.md
